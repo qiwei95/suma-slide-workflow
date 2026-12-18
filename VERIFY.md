@@ -1,9 +1,29 @@
-# SUMA 逐页协作验证
+# SUMA Slide Workflow 验证
 
-2026-12-18，接入 SUMA Slide Engine 1.0。
+2026-12-18，马来西亚时间。检查本次自动开课版本、本机 Codex 安装和 SUMA Slide Engine main 的 7612ac9。使用 Node.js 22.23.1 和独立 Chrome。
 
-- 对仓库和本机安装目录分别运行 skill-creator 的 quick_validate.py，均通过。核对 SKILL.md、agents/openai.yaml 和 scripts/slides.mjs 的内容一致。
-- 从本机已安装的 [调用脚本](scripts/slides.mjs) 创建两门临时课程，核对建课、检查、构建与独立审稿输出。使用同一入口正确读出既有课程的 23 页和 115 步。新项目只含独立课程和启动入口，没有复制旧课程和模型。
-- 浏览器及双屏验证范围见[引擎验证](https://github.com/qiwei95/suma-slide-engine/blob/main/VERIFY.md)。没有在全新 Codex 对话中测试隐式触发。建议直接点名 $suma-slide-workflow。
+## 实测结果
 
-2026-12-17，第一版已核对「先看稿」「只改动画」「整页确认后继续」三个场景。
+| 范围 | 检查方法与结果 |
+|---|---|
+| 运行文件 | 仓库与安装目录的 SKILL.md、agents/openai.yaml 和两个 scripts 文件分别逐字节比对。两边的技能格式检查通过。 |
+| 真实 GitHub 读取 | 账号为 qiwei95。本机引擎与远端 main 相同。只读查找未使用的名字及现有 OpenAI Ads，后者触发重名保护。 |
+| 引擎更新 | 在隔离目录测试首次克隆、远端新增提交后快进更新、本机存在未提交修改和独立提交时停止。原有文件及提交保留。 |
+| 建课与备份 | 本机模拟 GitHub 仓库接口，使用真实 Git 初始化、提交、推送、读取分支。逐项核对七个初始文件和忽略规则，检查重名、账号错误、非私有或身份变化时禁止上传。初次提交中断和推送中断都能恢复，已完成的备份不能重复执行。 |
+| 独立备课 | 试建仅本机的新课并单独导出审稿。正式课、审稿与工作稿分开。独立试跑也验证了新课只有标题封面，讲稿为空，目录重名不覆盖。 |
+| 讲师台 | 从安装目录的脚本启动临时新课、重新打开它、打开已有 OpenAI Ads。检查发给 Chrome 的本机备课网址，使用独立 Chrome 实际访问。新课 1 页 1 步，原课 23 页 123 步。三次均进入备课，画面编辑、版本按钮可见，录音及 AI 改稿按钮可用。拦截实际工作稿保存请求，写入次数为零。 |
+
+## 复测入口
+
+- [课程和 Git 测试](test/workflow.test.mjs) 用本机 Git 镜像与独立账号模拟。Node 的测试统计包括 1 组和 8 项子测试，均通过。脚本要求引擎仓库在同级目录或有 SUMA_SLIDE_ENGINE 设置。
+- [讲师台检查](test/console.cjs) 在 macOS 使用 Playwright 和 Chrome。第二条命令的课程路径可省略，省略后只测临时课程。测试会拦截系统开窗请求，在后台验证同一个地址。包含 OpenAI Ads 时需要访问引擎的 GitHub 私有库。
+- 从本仓库根目录执行。默认使用仓库脚本。可设置 SUMA_TEST_WORKFLOW 指向本机安装的 scripts/slides.mjs 复测。
+
+```sh
+node --test test/workflow.test.mjs
+node test/console.cjs ../../projects/openai-ads-slides
+```
+
+## 验证边界
+
+没有在 GitHub 建立真实的测试课程库。创建仓库的写入权限及首次上传到新库，只在隔离环境验证。未操作用户正在使用的 Chrome 窗口、真实麦克风或投影机，未在全新 Codex 对话里实测自动选用。检查了原课总页数、总步数和讲师台开场，未重测原课每一步动画。

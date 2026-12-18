@@ -1,4 +1,6 @@
 interface:
-  display_name: "SUMA 逐页协作"
-  short_description: "用共享引擎逐页做 Slide，试看动画、修改讲师稿，确认后继续"
-  default_prompt: "用 $suma-slide-workflow 和 SUMA Slide Engine 做一门独立的新课。我讲一页，你整理并给我看动画和讲师稿，确认后再继续。"
+  display_name: "SUMA Slide Workflow"
+  short_description: "检查共用引擎，开新课自动建私有仓库，打开讲师台逐页看动画和改稿"
+  default_prompt: "用 $suma-slide-workflow 开一门新课《课程名》。用最新版共用讲师台，课程存到独立的 GitHub 私有仓库。我先讲第一页。"
+policy:
+  allow_implicit_invocation: true
