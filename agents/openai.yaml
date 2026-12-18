@@ -1,4 +1,4 @@
 interface:
   display_name: "SUMA 逐页协作"
-  short_description: "整理口述，逐页制作可播放的 Slide 与讲师稿，改完确认再继续"
-  default_prompt: "用 $suma-slide-workflow 跟我逐页做 Slide。我来讲，你整理，给我看动画和讲稿，我改完确认才继续下一页。"
+  short_description: "用共享引擎逐页做 Slide，试看动画、修改讲师稿，确认后继续"
+  default_prompt: "用 $suma-slide-workflow 和 SUMA Slide Engine 做一门独立的新课。我讲一页，你整理并给我看动画和讲师稿，确认后再继续。"
