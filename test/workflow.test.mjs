@@ -104,6 +104,11 @@ test('new course, startup, collisions and recovery',async t=>{
   cli(['check',dir])
   cli(['build',dir])
   assert.ok(existsSync(join(dir,'dist','lecturer','index.html')))
+  // Media the course plays is backed up. Recordings outside assets stay on this Mac.
+  run(env.REAL_GIT,['check-ignore','assets/clip.mp4'],{cwd:dir,fails:true})
+  run(env.REAL_GIT,['check-ignore','assets/voice.m4a'],{cwd:dir,fails:true})
+  assert.match(cli(['pick',dir,'--no-open']),/选稿页 /)
+  assert.ok(existsSync(join(dir,'dist','pick','index.html')))
   assert.equal(calls(),1)
  })
  await t.test('no overwrite on local or remote name collision, no wrong account',()=>{

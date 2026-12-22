@@ -17,6 +17,7 @@ const cli=join(engine,'bin/slides.mjs')
 const help='SUMA Slide Workflow\n'+
  '  new <folder> --title "课程名" [--id slug] [--local-only [--offline]] [--no-open | --no-serve]\n'+
  '  serve <folder> [--review] [--offline] [--no-open]\n'+
+ '  pick <folder> [--review] [--no-open]\n'+
  '  update | resume <folder> | check <folder> [--review] | build <folder> [--draft | --review]\n'+
  'new 默认更新引擎、创建独立私有仓库、上传封面并启动讲师台。serve 不创建仓库。'
 function runEngine(...args){
@@ -42,7 +43,9 @@ async function prepareLauncher(dir,offline){
  await writeFile(file,original.slice(0,marker)+'\n'+route+original.slice(marker))
  await writeFile(join(dir,'assets','.gitkeep'),'',{flag:'wx'})
  const extra='*.key\n*.pem\n*.p12\n*.log\n*.mp3\n*.mp4\n*.mov\n*.vtt\n*.srt\n*.zip\n'
- await Promise.all(['.gitignore','.stignore'].map(name=>appendFile(join(dir,name),extra)))
+ // Media in assets is part of the course, so Git gets the exceptions again after these rules.
+ const played='!/assets/*.mp4\n!/assets/*.webm\n!/assets/*.m4a\n!/assets/*.mp3\n'
+ await Promise.all([appendFile(join(dir,'.gitignore'),extra+played),appendFile(join(dir,'.stignore'),extra)])
  await appendFile(join(dir,'README.md'),'\n通过 [SUMA Slide Workflow](https://github.com/qiwei95/suma-slide-workflow) 创建。已安装工作流程时，双击启动器会先核对共用引擎。备课中的改动保留在本机，确认后再同步课程源文件。\n')
 }
 async function launch(dir,options){
@@ -73,7 +76,7 @@ async function main(){
  if(v.help||!cmd){console.log(help);return}
  const flags={
   new:['title','id','open','no-open','no-serve','local-only','offline'],
-  serve:['review','offline','no-open','open'],check:['review'],build:['review','draft'],
+  serve:['review','offline','no-open','open'],check:['review'],build:['review','draft'],pick:['review','no-open','open'],
   update:[],resume:['no-open','no-serve','open']
  }
  if(!Object.hasOwn(flags,cmd)||extra.length||Boolean(folder)===(cmd==='update')||
@@ -89,12 +92,13 @@ async function main(){
  if(!existsSync(cli))throw Error('未找到共用引擎，请联网运行 update 或指定 SUMA_SLIDE_ENGINE。')
  if(cmd==='update')return
  if(['check','build'].includes(cmd))return runEngine(...process.argv.slice(2))
+ if(cmd==='pick')return runEngine('pick',dir,...(v.review?['--review']:[]),...(v['no-open']?[]:['--open']))
  if(cmd==='new'){
   const id=v.id??basename(dir)
   if(!v['local-only'])checkVacant(repo)
   runEngine('new',dir,'--title',v.title,'--id',id)
   await prepareLauncher(dir,v.offline)
-  console.log('下次双击 '+join(dir,'启动讲师台.command'))
+  console.log('下次双击 '+join(dir,'启动讲师台.command')+'\n每页的写法 '+join(engine,'FORMAT.md'))
   runEngine('check',dir)
   if(v['local-only'])console.log('仅本机课程，未创建 GitHub 仓库。')
  }
