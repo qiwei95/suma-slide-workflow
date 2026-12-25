@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
+  <title id="title">SUMA Slide Workflow</title>
+  <desc id="desc">选稿页：左边是整门课的页面清单，重点页有 A、B 两个版本可选，要改的写一句，再复制结果</desc>
+  <defs><clipPath id="frame"><rect width="1200" height="420" rx="28"/></clipPath></defs>
+  <g clip-path="url(#frame)" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif">
+    <rect x="0" y="0" width="1200" height="420" rx="0" fill="#ffb63d"/>
+    <text x="56" y="168" font-size="68" font-weight="800" fill="#08254b">SUMA</text>
+    <text x="56" y="244" font-size="68" font-weight="800" fill="#08254b">Slide Workflow</text>
+    <text x="58" y="304" font-size="26" font-weight="600" fill="#08254b">你一次讲完，AI 做完整门课</text>
+    <text x="58" y="342" font-size="26" font-weight="600" fill="#08254b">你在一页里选完</text>
+    <rect x="600" y="44" width="552" height="332" rx="16" fill="#eef2f7"/>
+    <path d="M600 60a16 16 0 0 1 16-16h118v332H616a16 16 0 0 1-16-16z" fill="#ffffff"/>
+    <text x="622" y="90" font-size="20" font-weight="700" fill="#13233a">01</text>
+    <text x="714" y="89" font-size="18" font-weight="700" fill="#1a7f4b" text-anchor="end">✓</text>
+    <rect x="610" y="110" width="114" height="42" rx="8" fill="#08254b"/>
+    <text x="622" y="138" font-size="20" font-weight="700" fill="#ffffff">02 ★</text>
+    <text x="714" y="137" font-size="18" font-weight="700" fill="#ffffff" text-anchor="end">A</text>
+    <text x="622" y="186" font-size="20" font-weight="700" fill="#13233a">03</text>
+    <text x="714" y="185" font-size="18" font-weight="700" fill="#1a7f4b" text-anchor="end">✓</text>
+    <text x="622" y="234" font-size="20" font-weight="700" fill="#13233a">04</text>
+    <text x="714" y="233" font-size="18" font-weight="700" fill="#a85600" text-anchor="end">要改</text>
+    <rect x="612" y="318" width="110" height="42" rx="9" fill="#ffb63d"/>
+    <text x="667" y="346" font-size="20" font-weight="700" fill="#08254b" text-anchor="middle">复制结果</text>
+    <rect x="752" y="64" width="186" height="130" rx="10" fill="#08254b"/>
+    <rect x="752" y="210" width="186" height="42" rx="9" fill="#08254b"/>
+    <text x="845" y="239" font-size="22" font-weight="700" fill="#ffffff" text-anchor="middle">选 A</text>
+    <rect x="950" y="64" width="186" height="130" rx="10" fill="#08254b"/>
+    <rect x="950" y="210" width="186" height="42" rx="9" fill="#ffffff" stroke="#d5deea" stroke-width="2"/>
+    <text x="1043" y="239" font-size="22" font-weight="700" fill="#13233a" text-anchor="middle">选 B</text>
+    <path d="M772 88h92a10 10 0 0 1 10 10v22a10 10 0 0 1-10 10h-70l-16 14v-14h-6a10 10 0 0 1-10-10V98a10 10 0 0 1 10-10z" fill="#ffffff"/><path d="M826 144h80a10 10 0 0 1 10 10v14a10 10 0 0 1-10 10h-80a10 10 0 0 1-10-10v-14a10 10 0 0 1 10-10z" fill="#ffb63d"/>
+    <circle cx="1043" cy="122" r="38" fill="none" stroke="#ffffff" stroke-width="10"/><path d="M1071 150l28 28" stroke="#ffffff" stroke-width="12" stroke-linecap="round"/><path d="M1026 122h34" stroke="#ffb63d" stroke-width="9" stroke-linecap="round"/>
+    <rect x="752" y="270" width="384" height="90" rx="9" fill="#ffffff" stroke="#d5deea" stroke-width="2"/>
+    <text x="772" y="308" font-size="21" font-weight="600" fill="#13233a">这一步哪里要改？</text>
+    <text x="772" y="339" font-size="21" font-weight="500" fill="#56677f">不写就是可以。</text>
+  </g>
+</svg>
